@@ -64,7 +64,7 @@ public class InvoiceEntity {
     private OffsetDateTime updatedAt;
 
     @OneToMany(mappedBy = "invoice", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-    private List<com.ajay.Multi_Tenant.invoice.entity.InvoiceItemEntity> items = new ArrayList<>();
+    private List<com.ajay.ledgerflow.invoice.entity.InvoiceItemEntity> items = new ArrayList<>();
 
     protected InvoiceEntity() {}
 
@@ -95,7 +95,7 @@ public class InvoiceEntity {
         return invoice;
     }
 
-    public void addItem(com.ajay.Multi_Tenant.invoice.entity.InvoiceItemEntity item) {
+    public void addItem(com.ajay.ledgerflow.invoice.entity.InvoiceItemEntity item) {
         items.add(item);
         item.attachToInvoice(this);
     }
@@ -138,5 +138,5 @@ public class InvoiceEntity {
     public Long getVersion() { return version; }
     public OffsetDateTime getCreatedAt() { return createdAt; }
     public OffsetDateTime getUpdatedAt() { return updatedAt; }
-    public List<com.ajay.Multi_Tenant.invoice.entity.InvoiceItemEntity> getItems() { return items; }
+    public List<com.ajay.ledgerflow.invoice.entity.InvoiceItemEntity> getItems() { return items; }
 }
