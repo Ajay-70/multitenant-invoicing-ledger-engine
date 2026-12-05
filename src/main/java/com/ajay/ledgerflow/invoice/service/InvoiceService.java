@@ -5,7 +5,7 @@ import com.ajay.ledgerflow.common.exception.ConflictException;
 import com.ajay.ledgerflow.common.exception.NotFoundException;
 import com.ajay.ledgerflow.invoice.entity.InvoiceEntity;
 import com.ajay.ledgerflow.invoice.entity.InvoiceItemEntity;
-import com.ajay.ledgerflow.invoice.entity.InvoiceRepository;
+import com.ajay.ledgerflow.invoice.repository.InvoiceRepository;
 import com.ajay.ledgerflow.outbox.entity.OutboxEventEntity;
 import com.ajay.ledgerflow.outbox.repository.OutboxEventRepository;
 import com.ajay.ledgerflow.payment.entity.LedgerEntryEntity;
@@ -117,7 +117,7 @@ public class InvoiceService {
 
     @Transactional
     public InvoiceEntity sendInvoice(UUID tenantId, UUID invoiceId, String idempotencyKey) {
-        InvoiceEntity invoice = invoiceRepository.findWithItemsByIdAndTenantId(invoiceId, tenantId)
+        InvoiceEntity invoice = (InvoiceEntity) invoiceRepository.findWithItemsByIdAndTenantId(invoiceId, tenantId)
                 .orElseThrow(() -> new NotFoundException("Invoice not found: " + invoiceId));
 
         stateMachine.validateCanSend(invoice);

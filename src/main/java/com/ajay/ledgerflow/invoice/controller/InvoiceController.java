@@ -2,7 +2,7 @@ package com.ajay.ledgerflow.invoice.controller;
 
 import com.ajay.ledgerflow.common.context.TenantContext;
 import com.ajay.ledgerflow.invoice.entity.InvoiceEntity;
-import com.ajay.ledgerflow.invoice.entity.InvoiceRepository;
+import com.ajay.ledgerflow.invoice.repository.InvoiceRepository;
 import com.ajay.ledgerflow.invoice.service.InvoiceService;
 import com.ajay.ledgerflow.payment.entity.LedgerEntryEntity;
 import com.ajay.ledgerflow.payment.repository.LedgerEntryRepository;

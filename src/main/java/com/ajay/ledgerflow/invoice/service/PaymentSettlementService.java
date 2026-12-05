@@ -1,10 +1,12 @@
 package com.ajay.ledgerflow.invoice.service;
 
 import com.ajay.ledgerflow.common.entity.PaymentMethod;
+import com.ajay.ledgerflow.common.exception.BadRequestException;
 import com.ajay.ledgerflow.common.exception.ConflictException;
+import com.ajay.ledgerflow.common.exception.NotFoundException;
 import com.ajay.ledgerflow.common.idempotency.service.IdempotencyService;
 import com.ajay.ledgerflow.invoice.entity.InvoiceEntity;
-import com.ajay.ledgerflow.invoice.entity.InvoiceRepository;
+import com.ajay.ledgerflow.invoice.repository.InvoiceRepository;
 import com.ajay.ledgerflow.outbox.entity.OutboxEventEntity;
 import com.ajay.ledgerflow.outbox.repository.OutboxEventRepository;
 import com.ajay.ledgerflow.payment.entity.LedgerEntryEntity;
@@ -14,6 +16,7 @@ import com.ajay.ledgerflow.payment.repository.PaymentRepository;
 import jakarta.persistence.OptimisticLockException;
 import org.hibernate.StaleObjectStateException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
@@ -106,7 +109,7 @@ public class PaymentSettlementService {
 
         BigDecimal paymentAmount = command.amount().setScale(2, RoundingMode.HALF_UP);
 
-        InvoiceEntity invoice = invoiceRepository.findByIdAndTenantId(command.invoiceId(), tenantId)
+        InvoiceEntity invoice = (InvoiceEntity) invoiceRepository.findByIdAndTenantId(command.invoiceId(), tenantId)
                 .orElseThrow(() -> new NotFoundException("Invoice not found: " + command.invoiceId()));
 
         stateMachine.validateCanAcceptPayment(invoice);
